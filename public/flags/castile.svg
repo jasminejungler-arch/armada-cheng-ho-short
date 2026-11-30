@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">
+  <!-- 1492 Crown of Castile / Columbus Expedition Banner -->
+  <rect width="60" height="45" x="0" y="0" fill="#B82028"/>
+  <rect width="60" height="45" x="60" y="0" fill="#F8F5EC"/>
+  <rect width="60" height="45" x="0" y="45" fill="#F8F5EC"/>
+  <rect width="60" height="45" x="60" y="45" fill="#B82028"/>
+  <rect x="18" y="12" width="24" height="22" fill="#E8B838" stroke="#161616" stroke-width="2.5"/>
+  <rect x="78" y="56" width="24" height="22" fill="#E8B838" stroke="#161616" stroke-width="2.5"/>
+  <path d="M 90 10 L 90 36 M 78 23 L 102 23" stroke="#2A6B3C" stroke-width="6"/>
+  <path d="M 30 54 L 30 80 M 18 67 L 42 67" stroke="#2A6B3C" stroke-width="6"/>
+</svg>

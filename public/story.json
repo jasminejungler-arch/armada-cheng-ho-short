@@ -1,0 +1,1444 @@
+{
+  "title": "Armada Cheng Ho vs Kolombus, Armada Raksasa yang Menghilang dari Sejarah",
+  "fps": 30,
+  "durationSec": 106.13,
+  "voice": "voice.mp3",
+  "voiceGain": 1.0,
+  "masterAudio": "master_audio.wav",
+  "basemap": "world_1492.geojson",
+  "showCaptions": true,
+  "cast": {
+    "cheng_ho": {
+      "name": "Laksamana Cheng Ho (Zheng He)",
+      "costume": {
+        "skin": "#F2CFA8",
+        "coat": "#9E1E24",
+        "vest": "#E8B838",
+        "belt": "#2B1A12",
+        "hat": "cap",
+        "hatColor": "#1E1D24",
+        "beard": "none",
+        "cape": "#1B2A4A"
+      }
+    },
+    "yongle": {
+      "name": "Kaisar Yongle (Dinasti Ming)",
+      "costume": {
+        "skin": "#F2CFA8",
+        "coat": "#D9A226",
+        "vest": "#8C181C",
+        "belt": "#6E1818",
+        "hat": "yuan_crown",
+        "hatColor": "#9C1C22",
+        "beard": "full",
+        "beardColor": "#1E1B1A",
+        "cape": "#7A1418"
+      }
+    },
+    "mandarin": {
+      "name": "Pejabat Istana Ming",
+      "costume": {
+        "skin": "#F2CFA8",
+        "coat": "#2A4D5E",
+        "vest": "#E5DAC0",
+        "belt": "#8A621C",
+        "hat": "cap",
+        "hatColor": "#1A1E24",
+        "beard": "goatee",
+        "beardColor": "#2C2C2E"
+      }
+    },
+    "pirate_chen": {
+      "name": "Chen Zuyi (Bajak Laut Palembang)",
+      "costume": {
+        "skin": "#DFB082",
+        "coat": "#23262C",
+        "vest": "#542222",
+        "sash": "#B82424",
+        "hat": "turban",
+        "hatColor": "#2E1E1E",
+        "plume": "#C92828",
+        "beard": "moustache",
+        "beardColor": "#1B1B1B"
+      }
+    },
+    "majapahit_king": {
+      "name": "Raja Majapahit",
+      "costume": {
+        "skin": "#C68B59",
+        "coat": "#4A2B18",
+        "vest": "#9E2822",
+        "sash": "#E8B838",
+        "hat": "mahkota",
+        "plume": "#C92828",
+        "beard": "moustache",
+        "beardColor": "#1E1A18",
+        "collar": "kalung"
+      }
+    },
+    "explorer_eu": {
+      "name": "Kolombus & Pelaut Eropa",
+      "costume": {
+        "skin": "#F4CEAC",
+        "coat": "#24345A",
+        "vest": "#B88B38",
+        "sash": "#9E2424",
+        "hat": "tricorne",
+        "hatColor": "#1C1E26",
+        "beard": "goatee",
+        "beardColor": "#4F311A",
+        "collar": "cravat"
+      }
+    }
+  },
+  "beats": [
+    {
+      "start": 0.0,
+      "end": 5.25,
+      "mode": "map",
+      "camera": {
+        "center": [
+          112.0,
+          9.5
+        ],
+        "zoom": 2.35,
+        "drift": 0.03
+      },
+      "dateBadge": "1405 · ARMADA RAKSASA MING",
+      "year": "1405",
+      "ambience": "ocean",
+      "highlights": [
+        {
+          "match": [
+            "Ming Empire"
+          ],
+          "fill": "#A8282C",
+          "label": "DINASTI MING",
+          "labelAt": [
+            112.0,
+            32.5
+          ],
+          "labelSize": 34,
+          "flag": "ming"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            107.0,
+            -5.8
+          ],
+          "icon": "city",
+          "label": "Nusantara",
+          "labelSide": "bottom",
+          "size": 0.85
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            120.5,
+            29.0
+          ],
+          "to": [
+            107.0,
+            -5.5
+          ],
+          "via": [
+            116.5,
+            11.0
+          ],
+          "kind": "ship",
+          "color": "#E8B838",
+          "sailFlag": "ming",
+          "count": 4,
+          "t0": 0.3,
+          "t1": 3.8
+        }
+      ],
+      "callout": {
+        "text": "~300 KAPAL RAKSASA",
+        "x": 0.5,
+        "y": 0.67,
+        "dy": 0,
+        "t": 1.6
+      },
+      "note": "1405 armada 300 kapal melintasi Nusantara"
+    },
+    {
+      "start": 5.25,
+      "end": 11.09,
+      "mode": "scene",
+      "env": "ming_sea",
+      "dateBadge": "1405 VS 1492 · PERBANDINGAN SKALA",
+      "ambience": "ocean",
+      "props": [
+        {
+          "icon": "treasure_ship",
+          "x": 0.34,
+          "y": 0.58,
+          "size": 1.15,
+          "t": 0.15,
+          "label": "300 KAPAL"
+        },
+        {
+          "icon": "caravel",
+          "x": 0.78,
+          "y": 0.58,
+          "size": 0.72,
+          "t": 1.2,
+          "label": "3 KAPAL"
+        }
+      ],
+      "characters": [
+        {
+          "id": "explorer_eu",
+          "x": 0.78,
+          "y": 0.72,
+          "pose": "point",
+          "expr": "smug",
+          "face": "left",
+          "hold": "flag",
+          "holdFlag": "castile",
+          "size": 0.9,
+          "enter": 1.4
+        }
+      ],
+      "note": "87 tahun kemudian Kolombus hanya 3 kapal"
+    },
+    {
+      "start": 11.09,
+      "end": 17.2,
+      "mode": "scene",
+      "env": "ming_shipyard",
+      "dateBadge": "MISTERI SEJARAH MARITIM",
+      "ambience": "storm",
+      "props": [
+        {
+          "icon": "question",
+          "x": 0.5,
+          "y": 0.54,
+          "size": 1.15,
+          "t": 0.45
+        }
+      ],
+      "callout": {
+        "text": "MENGAPA MENGHILANG?",
+        "x": 0.5,
+        "y": 0.28,
+        "dy": 0,
+        "t": 0.75
+      },
+      "note": "Kenapa armada raksasa menghilang?"
+    },
+    {
+      "start": 17.2,
+      "end": 24.94,
+      "mode": "scene",
+      "env": "ming_court",
+      "dateBadge": "MASALAH 1 · TAKHTA YONGLE",
+      "ambience": "court",
+      "props": [
+        {
+          "icon": "crown",
+          "x": 0.73,
+          "y": 0.58,
+          "size": 0.85,
+          "t": 0.8
+        }
+      ],
+      "characters": [
+        {
+          "id": "yongle",
+          "x": 0.32,
+          "y": 0.72,
+          "pose": "point",
+          "expr": "smug",
+          "face": "right",
+          "hold": "sword",
+          "bubble": {
+            "text": "KAISAR YONGLE",
+            "t": 0.5,
+            "style": "badge",
+            "dur": 3.5
+          }
+        }
+      ],
+      "note": "Kaisar Yongle rebut takhta, butuh pengakuan"
+    },
+    {
+      "start": 24.94,
+      "end": 31.23,
+      "mode": "scene",
+      "env": "ming_court",
+      "dateBadge": "LAKSAMANA CHENG HO",
+      "ambience": "court",
+      "characters": [
+        {
+          "id": "yongle",
+          "x": 0.28,
+          "y": 0.72,
+          "pose": "give",
+          "expr": "smile",
+          "face": "right",
+          "hold": "scroll"
+        },
+        {
+          "id": "cheng_ho",
+          "x": 0.72,
+          "y": 0.72,
+          "pose": "hold",
+          "expr": "smile",
+          "face": "left",
+          "hold": "flag",
+          "holdFlag": "ming",
+          "enter": 0.4,
+          "bubble": {
+            "text": "SIAP BERLAYAR!",
+            "t": 1.1,
+            "style": "speech",
+            "dur": 2.8
+          }
+        }
+      ],
+      "note": "Kirim armada terbesar dipimpin Cheng Ho"
+    },
+    {
+      "start": 31.23,
+      "end": 34.22,
+      "mode": "map",
+      "camera": {
+        "center": [
+          108.5,
+          -1.0
+        ],
+        "zoom": 4.2,
+        "drift": 0.04
+      },
+      "clearHighlights": true,
+      "dateBadge": "MASALAH 2 · NUSANTARA",
+      "ambience": "ocean",
+      "highlights": [
+        {
+          "match": [
+            "Malacca"
+          ],
+          "fill": "#2D7A56",
+          "label": "SELAT MALAKA",
+          "labelAt": [
+            102.0,
+            5.2
+          ],
+          "labelSize": 30,
+          "flag": "malacca"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            104.75,
+            -2.99
+          ],
+          "icon": "battle",
+          "label": "Palembang",
+          "labelSide": "left",
+          "size": 0.82
+        },
+        {
+          "at": [
+            112.38,
+            -7.55
+          ],
+          "icon": "candi",
+          "label": "Majapahit",
+          "labelSide": "bottom",
+          "size": 0.85
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            114.0,
+            7.5
+          ],
+          "to": [
+            105.5,
+            -2.8
+          ],
+          "kind": "ship",
+          "color": "#E8B838",
+          "sailFlag": "ming",
+          "count": 2,
+          "t0": 0.15,
+          "t1": 1.8
+        }
+      ],
+      "note": "Armada ciptakan masalah kedua: Nusantara"
+    },
+    {
+      "start": 34.22,
+      "end": 38.25,
+      "mode": "map",
+      "camera": {
+        "center": [
+          105.5,
+          -1.0
+        ],
+        "zoom": 5.5,
+        "drift": 0.04
+      },
+      "clearHighlights": true,
+      "dateBadge": "1407 · BAJAK LAUT PALEMBANG",
+      "ambience": "ocean",
+      "pins": [
+        {
+          "at": [
+            104.75,
+            -2.99
+          ],
+          "icon": "skull",
+          "label": "Palembang",
+          "labelSide": "bottom",
+          "size": 0.92
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            104.75,
+            -2.99
+          ],
+          "to": [
+            101.2,
+            2.5
+          ],
+          "kind": "ship",
+          "color": "#C92828",
+          "sailFlag": "pirate_chen",
+          "t0": 0.25,
+          "t1": 2.4
+        }
+      ],
+      "characters": [
+        {
+          "id": "pirate_chen",
+          "at": [
+            110.8,
+            0.8
+          ],
+          "pose": "fight",
+          "expr": "angry",
+          "face": "left",
+          "hold": "dao",
+          "bubble": {
+            "text": "SELAT INI MILIKKU!",
+            "t": 0.35,
+            "style": "speech",
+            "dur": 2.4
+          }
+        }
+      ],
+      "note": "Bajak laut Palembang kuasai Selat Malaka"
+    },
+    {
+      "start": 38.25,
+      "end": 40.47,
+      "mode": "scene",
+      "env": "ming_sea",
+      "dateBadge": "1407 · PERTEMPURAN PALEMBANG",
+      "ambience": "battle",
+      "props": [
+        {
+          "icon": "battle",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.85,
+          "t": 0.35
+        }
+      ],
+      "characters": [
+        {
+          "id": "cheng_ho",
+          "x": 0.28,
+          "y": 0.72,
+          "pose": "fight",
+          "expr": "angry",
+          "face": "right",
+          "hold": "sword"
+        },
+        {
+          "id": "pirate_chen",
+          "x": 0.72,
+          "y": 0.72,
+          "pose": "fight",
+          "expr": "shock",
+          "face": "left",
+          "hold": "dao",
+          "fall": 1.15,
+          "poseAt": [
+            {
+              "t": 1.1,
+              "pose": "shock",
+              "expr": "dead"
+            }
+          ]
+        }
+      ],
+      "note": "Armada Cheng Ho menaklukkannya"
+    },
+    {
+      "start": 40.47,
+      "end": 42.96,
+      "mode": "map",
+      "camera": {
+        "center": [
+          109.5,
+          -7.5
+        ],
+        "zoom": 6.2,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "1406 · PERANG SAUDARA MAJAPAHIT",
+      "ambience": "battle",
+      "pins": [
+        {
+          "at": [
+            112.38,
+            -7.55
+          ],
+          "icon": "battle",
+          "label": "Majapahit",
+          "labelSide": "top",
+          "size": 0.96
+        }
+      ],
+      "characters": [
+        {
+          "id": "majapahit_king",
+          "at": [
+            104.2,
+            -9.2
+          ],
+          "pose": "fight",
+          "expr": "angry",
+          "face": "right",
+          "hold": "keris",
+          "bubble": {
+            "text": "PERANG PAREGREG!",
+            "t": 0.3,
+            "style": "badge",
+            "dur": 2.2
+          }
+        }
+      ],
+      "note": "Majapahit sedang berperang saudara"
+    },
+    {
+      "start": 42.96,
+      "end": 46.17,
+      "mode": "scene",
+      "env": "battlefield",
+      "dateBadge": "INSIDEN JAWA · 170 AWAK TEWAS",
+      "ambience": "battle",
+      "props": [
+        {
+          "icon": "battle",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.88,
+          "t": 0.5
+        }
+      ],
+      "characters": [
+        {
+          "id": "majapahit_king",
+          "x": 0.28,
+          "y": 0.72,
+          "pose": "fight",
+          "expr": "shock",
+          "face": "right",
+          "hold": "keris"
+        },
+        {
+          "id": "cheng_ho",
+          "x": 0.73,
+          "y": 0.72,
+          "pose": "shock",
+          "expr": "worried",
+          "face": "left",
+          "hold": "flag",
+          "holdFlag": "ming"
+        }
+      ],
+      "callout": {
+        "text": "170 AWAK MING TEWAS",
+        "x": 0.5,
+        "y": 0.28,
+        "dy": 0,
+        "t": 0.7
+      },
+      "note": "170 awak Ming tewas salah sasaran"
+    },
+    {
+      "start": 46.17,
+      "end": 49.97,
+      "mode": "scene",
+      "env": "pendopo",
+      "dateBadge": "GANTI RUGI EMAS MAJAPAHIT",
+      "ambience": "court",
+      "props": [
+        {
+          "icon": "chest",
+          "x": 0.5,
+          "y": 0.66,
+          "size": 0.88,
+          "t": 0.45
+        }
+      ],
+      "characters": [
+        {
+          "id": "majapahit_king",
+          "x": 0.27,
+          "y": 0.72,
+          "pose": "give",
+          "expr": "worried",
+          "face": "right",
+          "hold": "moneybag"
+        },
+        {
+          "id": "cheng_ho",
+          "x": 0.73,
+          "y": 0.72,
+          "pose": "hold",
+          "expr": "smile",
+          "face": "left",
+          "hold": "scroll",
+          "bubble": {
+            "text": "GANTI RUGI EMAS",
+            "t": 0.6,
+            "style": "badge",
+            "dur": 2.4
+          }
+        }
+      ],
+      "note": "Majapahit diminta bayar ganti rugi emas"
+    },
+    {
+      "start": 49.97,
+      "end": 54.22,
+      "mode": "scene",
+      "env": "sampokong_temple",
+      "dateBadge": "SEMARANG · KLENTENG SAM PO KONG",
+      "ambience": "jungle",
+      "characters": [
+        {
+          "id": "cheng_ho",
+          "x": 0.28,
+          "y": 0.72,
+          "pose": "wave",
+          "expr": "smile",
+          "face": "right",
+          "hold": "map",
+          "bubble": {
+            "text": "SAM PO KONG",
+            "t": 0.6,
+            "style": "badge",
+            "dur": 3.0
+          }
+        }
+      ],
+      "props": [
+        {
+          "icon": "pagoda",
+          "x": 0.75,
+          "y": 0.64,
+          "size": 0.92,
+          "t": 0.4
+        }
+      ],
+      "note": "Jejak di Semarang: Klenteng Sam Po Kong"
+    },
+    {
+      "start": 54.22,
+      "end": 58.07,
+      "mode": "scene",
+      "env": "ming_court",
+      "dateBadge": "MASALAH 3 · BIAYA RAKSASA",
+      "ambience": "court",
+      "props": [
+        {
+          "icon": "coins",
+          "x": 0.72,
+          "y": 0.64,
+          "size": 0.95,
+          "t": 0.35
+        },
+        {
+          "icon": "cross",
+          "x": 0.72,
+          "y": 0.62,
+          "size": 0.56,
+          "t": 1.35
+        }
+      ],
+      "characters": [
+        {
+          "id": "mandarin",
+          "x": 0.3,
+          "y": 0.72,
+          "pose": "shock",
+          "expr": "worried",
+          "face": "right",
+          "hold": "scroll",
+          "bubble": {
+            "text": "KAS TERKURAS!",
+            "t": 0.6,
+            "style": "speech",
+            "dur": 2.6
+          }
+        }
+      ],
+      "note": "Setiap pelayaran menguras kas kekaisaran"
+    },
+    {
+      "start": 58.07,
+      "end": 62.6,
+      "mode": "scene",
+      "env": "ming_court",
+      "dateBadge": "PROTES PEJABAT ISTANA",
+      "ambience": "court",
+      "props": [
+        {
+          "icon": "rice",
+          "x": 0.73,
+          "y": 0.64,
+          "size": 1.05,
+          "t": 0.65,
+          "label": "PADI"
+        }
+      ],
+      "characters": [
+        {
+          "id": "mandarin",
+          "x": 0.3,
+          "y": 0.72,
+          "pose": "point",
+          "expr": "angry",
+          "face": "right",
+          "hold": "scroll",
+          "bubble": {
+            "text": "LAUT TAK HASILKAN PADI!",
+            "t": 0.9,
+            "style": "speech",
+            "dur": 3.2
+          }
+        }
+      ],
+      "note": "Pejabat anggap boros: laut tak hasilkan padi"
+    },
+    {
+      "start": 62.6,
+      "end": 68.35,
+      "mode": "scene",
+      "env": "ming_court",
+      "dateBadge": "MASALAH 4 · 1424 YONGLE WAFAT",
+      "year": "1424",
+      "ambience": "court",
+      "props": [
+        {
+          "icon": "memorial",
+          "x": 0.72,
+          "y": 0.66,
+          "size": 1.15,
+          "t": 0.6
+        }
+      ],
+      "characters": [
+        {
+          "id": "cheng_ho",
+          "x": 0.3,
+          "y": 0.72,
+          "pose": "sad",
+          "expr": "sad",
+          "face": "right",
+          "bubble": {
+            "text": "KEHILANGAN DUKUNGAN",
+            "t": 1.4,
+            "style": "cloud",
+            "dur": 3.0
+          }
+        }
+      ],
+      "note": "1424 Yongle wafat, pelayaran hilang dukungan"
+    },
+    {
+      "start": 68.35,
+      "end": 71.7,
+      "mode": "map",
+      "camera": {
+        "center": [
+          88.0,
+          12.0
+        ],
+        "zoom": 1.85,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "1433 · PELAYARAN TERAKHIR",
+      "year": "1433",
+      "ambience": "ocean",
+      "highlights": [
+        {
+          "match": [
+            "Ming Empire"
+          ],
+          "fill": "#A8282C",
+          "label": "MING",
+          "labelAt": [
+            112.0,
+            34.0
+          ],
+          "labelSize": 32,
+          "flag": "ming"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            75.78,
+            11.25
+          ],
+          "icon": "city",
+          "label": "Calicut",
+          "labelSide": "left",
+          "size": 0.78
+        },
+        {
+          "at": [
+            102.25,
+            2.19
+          ],
+          "icon": "city",
+          "label": "Malaka",
+          "labelSide": "bottom",
+          "size": 0.78
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            75.8,
+            11.2
+          ],
+          "to": [
+            119.5,
+            29.0
+          ],
+          "via": [
+            104.0,
+            2.0
+          ],
+          "kind": "ship",
+          "color": "#E8B838",
+          "sailFlag": "ming",
+          "count": 2,
+          "t0": 0.25,
+          "t1": 2.8
+        }
+      ],
+      "note": "Pelayaran ke-7 berakhir 1433"
+    },
+    {
+      "start": 71.7,
+      "end": 76.27,
+      "mode": "scene",
+      "env": "ming_shipyard",
+      "dateBadge": "ARMADA DILAPUKKAN & DIBAKAR",
+      "ambience": "storm",
+      "props": [
+        {
+          "icon": "burning_scroll",
+          "x": 0.5,
+          "y": 0.64,
+          "size": 1.35,
+          "t": 0.45
+        }
+      ],
+      "callout": {
+        "text": "CATATAN DIMUSNAHKAN",
+        "x": 0.5,
+        "y": 0.28,
+        "dy": 0,
+        "t": 0.85
+      },
+      "note": "Kapal lapuk, catatan dimusnahkan"
+    },
+    {
+      "start": 76.27,
+      "end": 82.65,
+      "mode": "map",
+      "camera": {
+        "center": [
+          76.0,
+          14.0
+        ],
+        "zoom": 1.48,
+        "drift": 0.02
+      },
+      "clearHighlights": true,
+      "dateBadge": "MASALAH 5 · KEKOSONGAN LAUTAN",
+      "ambience": "wind",
+      "highlights": [
+        {
+          "match": [
+            "Ming Empire"
+          ],
+          "fill": "#6E4444",
+          "label": "TIONGKOK MENUTUP DIRI",
+          "labelAt": [
+            110.0,
+            36.0
+          ],
+          "labelSize": 28,
+          "flag": "ming"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            102.25,
+            2.19
+          ],
+          "icon": "question",
+          "label": "Lautan Kosong",
+          "labelSide": "bottom",
+          "size": 0.86
+        }
+      ],
+      "callout": {
+        "text": "KEKOSONGAN KEKUASAAN",
+        "x": 0.5,
+        "y": 0.68,
+        "dy": 0,
+        "t": 1.5
+      },
+      "note": "Tiongkok tarik diri, kekosongan diisi pihak lain"
+    },
+    {
+      "start": 82.65,
+      "end": 85.0,
+      "mode": "map",
+      "camera": {
+        "center": [
+          -38.0,
+          30.0
+        ],
+        "zoom": 1.65,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "1492 · PELAYARAN KOLOMBUS",
+      "year": "1492",
+      "ambience": "ocean",
+      "highlights": [
+        {
+          "match": [
+            "Castille"
+          ],
+          "fill": "#B8282C",
+          "label": "SPANYOL",
+          "labelAt": [
+            -4.0,
+            44.5
+          ],
+          "labelSize": 32,
+          "flag": "castile"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            -74.5,
+            24.0
+          ],
+          "icon": "city",
+          "label": "Amerika",
+          "labelSide": "bottom",
+          "size": 0.82
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            -7.0,
+            37.0
+          ],
+          "to": [
+            -73.5,
+            24.2
+          ],
+          "via": [
+            -40.0,
+            26.0
+          ],
+          "kind": "ship",
+          "color": "#FFE14D",
+          "sailFlag": "castile",
+          "count": 2,
+          "t0": 0.2,
+          "t1": 2.2
+        }
+      ],
+      "note": "Kolombus berlayar 1492"
+    },
+    {
+      "start": 85.0,
+      "end": 88.3,
+      "mode": "map",
+      "camera": {
+        "center": [
+          48.0,
+          6.0
+        ],
+        "zoom": 1.25,
+        "drift": 0.02
+      },
+      "clearHighlights": true,
+      "dateBadge": "1511 · PORTUGIS REBUT MALAKA",
+      "year": "1511",
+      "ambience": "ocean",
+      "highlights": [
+        {
+          "match": [
+            "Portugal"
+          ],
+          "fill": "#224B8A",
+          "label": "PORTUGIS",
+          "labelAt": [
+            -9.0,
+            46.5
+          ],
+          "labelSize": 30,
+          "flag": "portugal"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            102.25,
+            2.19
+          ],
+          "icon": "battle",
+          "label": "Malaka 1511",
+          "labelSide": "bottom",
+          "size": 0.9
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            -9.1,
+            38.7
+          ],
+          "to": [
+            18.5,
+            -34.0
+          ],
+          "via": [
+            -18.0,
+            0.0
+          ],
+          "kind": "ship",
+          "color": "#3A72C4",
+          "sailFlag": "portugal",
+          "t0": 0.2,
+          "t1": 1.8
+        },
+        {
+          "from": [
+            18.5,
+            -34.0
+          ],
+          "to": [
+            102.25,
+            2.19
+          ],
+          "via": [
+            66.0,
+            -16.0
+          ],
+          "kind": "ship",
+          "color": "#D4382C",
+          "sailFlag": "portugal",
+          "count": 2,
+          "t0": 1.6,
+          "t1": 3.6
+        }
+      ],
+      "note": "Portugis menyusul, rebut Malaka 1511"
+    },
+    {
+      "start": 88.3,
+      "end": 93.23,
+      "mode": "scene",
+      "env": "ming_sea",
+      "dateBadge": "ERA BARU PEREBUTAN REMPAH",
+      "ambience": "ocean",
+      "props": [
+        {
+          "icon": "caravel",
+          "x": 0.26,
+          "y": 0.56,
+          "size": 0.95,
+          "t": 0.2
+        },
+        {
+          "icon": "nutmeg",
+          "x": 0.51,
+          "y": 0.58,
+          "size": 0.92,
+          "t": 0.7
+        }
+      ],
+      "characters": [
+        {
+          "id": "explorer_eu",
+          "x": 0.74,
+          "y": 0.72,
+          "pose": "point",
+          "expr": "smug",
+          "face": "left",
+          "hold": "sword",
+          "bubble": {
+            "text": "BURU REMPAH!",
+            "t": 0.9,
+            "style": "speech",
+            "dur": 2.8
+          }
+        }
+      ],
+      "note": "Armada kecil haus rempah ambil alih lautan"
+    },
+    {
+      "start": 93.23,
+      "end": 97.85,
+      "mode": "scene",
+      "env": "sampokong_temple",
+      "dateBadge": "DIPLOMASI, BUKAN PENJAJAHAN",
+      "ambience": "jungle",
+      "characters": [
+        {
+          "id": "cheng_ho",
+          "x": 0.28,
+          "y": 0.72,
+          "pose": "give",
+          "expr": "smile",
+          "face": "right",
+          "hold": "scroll",
+          "bubble": {
+            "text": "DAGANG & DIPLOMASI",
+            "t": 0.5,
+            "style": "badge",
+            "dur": 3.0
+          }
+        },
+        {
+          "id": "majapahit_king",
+          "x": 0.73,
+          "y": 0.72,
+          "pose": "wave",
+          "expr": "smile",
+          "face": "left",
+          "hold": "nutmeg"
+        }
+      ],
+      "note": "Cheng Ho umumnya tak datang menjajah"
+    },
+    {
+      "start": 97.85,
+      "end": 100.43,
+      "mode": "map",
+      "camera": {
+        "center": [
+          114.5,
+          -2.5
+        ],
+        "zoom": 4.2,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "ARAH SEJARAH NUSANTARA BERUBAH",
+      "ambience": "wind",
+      "pins": [
+        {
+          "at": [
+            102.25,
+            2.19
+          ],
+          "icon": "castle",
+          "label": "Malaka",
+          "labelSide": "top",
+          "size": 0.82
+        },
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "nutmeg",
+          "label": "Maluku",
+          "labelSide": "top",
+          "size": 0.88
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            102.25,
+            2.19
+          ],
+          "to": [
+            129.4,
+            -4.5
+          ],
+          "kind": "attack",
+          "color": "#C92828",
+          "t0": 0.25,
+          "t1": 2.1
+        }
+      ],
+      "callout": {
+        "text": "ERA KOLONIAL DIMULAI",
+        "x": 0.5,
+        "y": 0.67,
+        "dy": 0,
+        "t": 0.8
+      },
+      "note": "Sejarah Nusantara berubah arah"
+    },
+    {
+      "start": 100.43,
+      "end": 106.13,
+      "mode": "scene",
+      "env": "ming_sea",
+      "dateBadge": "BAGAIMANA ANDAI TAK BERHENTI?",
+      "ambience": "ocean",
+      "props": [
+        {
+          "icon": "treasure_ship",
+          "x": 0.7,
+          "y": 0.58,
+          "size": 1.12,
+          "t": 0.25
+        }
+      ],
+      "characters": [
+        {
+          "id": "cheng_ho",
+          "x": 0.26,
+          "y": 0.72,
+          "pose": "think",
+          "expr": "smile",
+          "face": "right",
+          "hold": "map"
+        }
+      ],
+      "callout": {
+        "text": "TULIS DI KOMENTAR!",
+        "x": 0.5,
+        "y": 0.26,
+        "dy": 0,
+        "t": 1.6
+      },
+      "note": "Andai Tiongkok tak berhenti berlayar?"
+    }
+  ],
+  "sfx": [
+    {
+      "t": 0.26,
+      "file": "gong.wav",
+      "gain": 0.65
+    },
+    {
+      "t": 1.16,
+      "file": "waves.wav",
+      "gain": 0.45
+    },
+    {
+      "t": 5.72,
+      "file": "whoosh.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 7.59,
+      "file": "pop.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 11.82,
+      "file": "bell.wav",
+      "gain": 0.58
+    },
+    {
+      "t": 17.82,
+      "file": "sword_draw.wav",
+      "gain": 0.58
+    },
+    {
+      "t": 20.68,
+      "file": "gong.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 25.69,
+      "file": "horn.wav",
+      "gain": 0.62
+    },
+    {
+      "t": 28.09,
+      "file": "paper.wav",
+      "gain": 0.5
+    },
+    {
+      "t": 31.53,
+      "file": "waves.wav",
+      "gain": 0.45
+    },
+    {
+      "t": 34.62,
+      "file": "war_drum.wav",
+      "gain": 0.6
+    },
+    {
+      "t": 38.58,
+      "file": "clash.wav",
+      "gain": 0.65
+    },
+    {
+      "t": 39.47,
+      "file": "boom.wav",
+      "gain": 0.62
+    },
+    {
+      "t": 40.77,
+      "file": "war_drum.wav",
+      "gain": 0.6
+    },
+    {
+      "t": 43.44,
+      "file": "clash.wav",
+      "gain": 0.65
+    },
+    {
+      "t": 44.89,
+      "file": "bell.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 46.93,
+      "file": "coins.wav",
+      "gain": 0.58
+    },
+    {
+      "t": 50.39,
+      "file": "gong.wav",
+      "gain": 0.62
+    },
+    {
+      "t": 52.09,
+      "file": "chime.wav",
+      "gain": 0.5
+    },
+    {
+      "t": 54.8,
+      "file": "coins.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 56.34,
+      "file": "bounce.wav",
+      "gain": 0.5
+    },
+    {
+      "t": 58.75,
+      "file": "paper.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 63.17,
+      "file": "gong.wav",
+      "gain": 0.65
+    },
+    {
+      "t": 65.76,
+      "file": "bell.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 68.75,
+      "file": "waves.wav",
+      "gain": 0.45
+    },
+    {
+      "t": 72.39,
+      "file": "tear.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 74.21,
+      "file": "boom.wav",
+      "gain": 0.58
+    },
+    {
+      "t": 76.91,
+      "file": "whoosh.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 79.78,
+      "file": "bell.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 82.93,
+      "file": "horn.wav",
+      "gain": 0.6
+    },
+    {
+      "t": 85.33,
+      "file": "waves.wav",
+      "gain": 0.45
+    },
+    {
+      "t": 87.24,
+      "file": "boom.wav",
+      "gain": 0.65
+    },
+    {
+      "t": 88.89,
+      "file": "sword_draw.wav",
+      "gain": 0.58
+    },
+    {
+      "t": 93.78,
+      "file": "chime.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 98.24,
+      "file": "war_drum.wav",
+      "gain": 0.6
+    },
+    {
+      "t": 101.0,
+      "file": "gong.wav",
+      "gain": 0.62
+    },
+    {
+      "t": 104.14,
+      "file": "ding.wav",
+      "gain": 0.5
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">
+  <!-- Majapahit Gula Kelapa 9-stripe banner with Surya Majapahit sun -->
+  <rect width="120" height="10" y="0" fill="#B82424"/>
+  <rect width="120" height="10" y="10" fill="#F8F5EC"/>
+  <rect width="120" height="10" y="20" fill="#B82424"/>
+  <rect width="120" height="10" y="30" fill="#F8F5EC"/>
+  <rect width="120" height="10" y="40" fill="#B82424"/>
+  <rect width="120" height="10" y="50" fill="#F8F5EC"/>
+  <rect width="120" height="10" y="60" fill="#B82424"/>
+  <rect width="120" height="10" y="70" fill="#F8F5EC"/>
+  <rect width="120" height="10" y="80" fill="#B82424"/>
+  <circle cx="60" cy="45" r="20" fill="#E8B838" stroke="#161616" stroke-width="3.5"/>
+  <circle cx="60" cy="45" r="10" fill="#B82424" stroke="#161616" stroke-width="2"/>
+</svg>
