@@ -175,36 +175,30 @@
       "props": [
         {
           "icon": "treasure_ship",
-          "x": 0.34,
-          "y": 0.58,
-          "size": 1.15,
+          "x": 0.32,
+          "y": 0.6,
+          "size": 1.24,
           "t": 0.15,
           "label": "300 KAPAL"
         },
         {
           "icon": "caravel",
           "x": 0.78,
-          "y": 0.58,
-          "size": 0.72,
-          "t": 1.2,
+          "y": 0.6,
+          "size": 0.68,
+          "t": 1.15,
           "label": "3 KAPAL"
         }
       ],
-      "characters": [
-        {
-          "id": "explorer_eu",
-          "x": 0.78,
-          "y": 0.72,
-          "pose": "point",
-          "expr": "smug",
-          "face": "left",
-          "hold": "flag",
-          "holdFlag": "castile",
-          "size": 0.9,
-          "enter": 1.4
-        }
-      ],
-      "note": "87 tahun kemudian Kolombus hanya 3 kapal"
+      "characters": [],
+      "note": "87 tahun kemudian Kolombus hanya 3 kapal",
+      "callout": {
+        "text": "ARMADA RAKSASA VS 3 KAPAL",
+        "x": 0.5,
+        "y": 0.27,
+        "dy": 0,
+        "t": 1.5
+      }
     },
     {
       "start": 11.09,
@@ -326,8 +320,8 @@
           "fill": "#2D7A56",
           "label": "SELAT MALAKA",
           "labelAt": [
-            102.0,
-            5.2
+            100.2,
+            7.2
           ],
           "labelSize": 30,
           "flag": "malacca"
@@ -895,12 +889,12 @@
             "Ming Empire"
           ],
           "fill": "#6E4444",
-          "label": "TIONGKOK MENUTUP DIRI",
+          "label": "TIONGKOK",
           "labelAt": [
-            110.0,
-            36.0
+            104.0,
+            35.0
           ],
-          "labelSize": 28,
+          "labelSize": 32,
           "flag": "ming"
         }
       ],
@@ -931,10 +925,10 @@
       "mode": "map",
       "camera": {
         "center": [
-          -38.0,
-          30.0
+          -35.0,
+          29.0
         ],
-        "zoom": 1.65,
+        "zoom": 1.52,
         "drift": 0.03
       },
       "clearHighlights": true,
@@ -949,8 +943,8 @@
           "fill": "#B8282C",
           "label": "SPANYOL",
           "labelAt": [
-            -4.0,
-            44.5
+            -8.5,
+            45.5
           ],
           "labelSize": 32,
           "flag": "castile"
