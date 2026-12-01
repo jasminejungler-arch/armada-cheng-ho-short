@@ -731,21 +731,9 @@ export const SceneBg: React.FC<{ env: Env; t: number; bgImage?: string }> = ({ e
           </g>
         )}
 
-        {/* === ABANDONED MING SHIPYARD DUSK (OVER 3D TWILIGHT COAST & HARBOUR) === */}
+        {/* === ABANDONED MING SHIPYARD DUSK (OVER 3D TWILIGHT RIVER, DECAYING 3D HULL RIBS & PIER) === */}
         {env === "ming_shipyard" && (
           <g>
-            {/* Silhouetted decaying timber ribs of a colossal rotting Ming Treasure Ship */}
-            <g transform={`translate(${W * 0.5 + mid * 0.45} ${groundY + 10})`} fill="#241a15" stroke="#110c0a" strokeWidth={4}>
-              <path d="M -390 0 Q -360 -95 -270 -115 L -230 -105 Q -300 -65 -320 0 Z" />
-              <path d="M -250 0 Q -230 -115 -155 -138 L -120 -126 Q -180 -80 -195 0 Z" />
-              <path d="M 380 0 Q 345 -98 250 -122 L 218 -110 Q 290 -66 310 0 Z" />
-              {/* Leaning broken giant mast */}
-              <polygon points="150,0 245,-340 264,-334 176,0" />
-              {/* Weathered wooden pier pilings */}
-              {[-450, -370, 390, 460].map((px) => (
-                <rect key={px} x={px} y={-76} width={22} height={78} rx={3} />
-              ))}
-            </g>
             {/* Rising glowing ash embers from burned maritime records */}
             {Array.from({ length: 22 }).map((_, i) => (
               <circle

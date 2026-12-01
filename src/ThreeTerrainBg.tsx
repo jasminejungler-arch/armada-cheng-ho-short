@@ -29,7 +29,10 @@ export const is3DTerrainEnv = (env: Env): env is TerrainEnv =>
 export const GL_W = W; // 1080
 export const GL_H = 1280; // Covers sky, horizon, 3D volcano, and 3D Banda Sea past groundY (1171px)
 
+export type LandscapeKind = "volcano" | "open_ocean" | "coastal_hills" | "shipyard" | "inland_ridge";
+
 type ThemeConfig = {
+  landscape: LandscapeKind;
   skyTop: string;
   skyMid: string;
   skyHorizon: string;
@@ -75,6 +78,7 @@ type ThemeConfig = {
 
 const THEMES: Record<TerrainEnv, ThemeConfig> = {
   banda_island: {
+    landscape: "volcano",
     skyTop: "#155ea1",
     skyMid: "#4aa6d6",
     skyHorizon: "#daf0ee",
@@ -117,6 +121,7 @@ const THEMES: Record<TerrainEnv, ThemeConfig> = {
     exposure: 1.06,
   },
   banda_council: {
+    landscape: "volcano",
     skyTop: "#1f4e84",
     skyMid: "#729cb8",
     skyHorizon: "#f7cf8f",
@@ -159,6 +164,7 @@ const THEMES: Record<TerrainEnv, ThemeConfig> = {
     exposure: 1.08,
   },
   banda_mountain: {
+    landscape: "volcano",
     skyTop: "#0f1926",
     skyMid: "#2c3f52",
     skyHorizon: "#708291",
@@ -201,6 +207,7 @@ const THEMES: Record<TerrainEnv, ThemeConfig> = {
     exposure: 0.98,
   },
   dark_banda: {
+    landscape: "volcano",
     skyTop: "#080e18",
     skyMid: "#172333",
     skyHorizon: "#3c4b5c",
@@ -244,6 +251,7 @@ const THEMES: Record<TerrainEnv, ThemeConfig> = {
     lightning: true,
   },
   battlefield: {
+    landscape: "inland_ridge",
     skyTop: "#2b1d1b",
     skyMid: "#6e4234",
     skyHorizon: "#e09c5c",
@@ -286,6 +294,7 @@ const THEMES: Record<TerrainEnv, ThemeConfig> = {
     exposure: 1.02,
   },
   forest: {
+    landscape: "volcano",
     skyTop: "#2b7ab8",
     skyMid: "#6fb8db",
     skyHorizon: "#d8ecd6",
@@ -328,6 +337,7 @@ const THEMES: Record<TerrainEnv, ThemeConfig> = {
     exposure: 1.06,
   },
   ming_sea: {
+    landscape: "open_ocean",
     skyTop: "#134e8c",
     skyMid: "#3c96cc",
     skyHorizon: "#f2e5c4",
@@ -370,6 +380,7 @@ const THEMES: Record<TerrainEnv, ThemeConfig> = {
     exposure: 1.08,
   },
   sampokong_temple: {
+    landscape: "coastal_hills",
     skyTop: "#245d96",
     skyMid: "#6cb0d4",
     skyHorizon: "#f5dcb0",
@@ -412,6 +423,7 @@ const THEMES: Record<TerrainEnv, ThemeConfig> = {
     exposure: 1.08,
   },
   ming_shipyard: {
+    landscape: "shipyard",
     skyTop: "#131826",
     skyMid: "#3c3b4c",
     skyHorizon: "#c47a4e",
@@ -538,6 +550,30 @@ function terrainHeight(x: number, z: number): { h: number; ridgeMask: number; cr
   return { h, ridgeMask, craterMask };
 }
 
+/** Rolling 3D hills / limestone cliff ridges (for temples, inland battlefields, and riverbanks — NO volcano cone). */
+function rollingHillsHeight(x: number, z: number, kind: "coastal_hills" | "inland_ridge" | "shipyard"): { h: number; ridgeMask: number } {
+  const n1 = fbm(x * 0.14 + 3.1, z * 0.14 - 1.7);
+  const n2 = fbm(x * 0.32 - 5.4, z * 0.28 + 2.3);
+  if (kind === "coastal_hills") {
+    // Semarang terraced green hills + limestone cave cliff backdrop (Sam Po Kong)
+    const distZ = Math.max(0, -z - 1.5);
+    const cliff = 3.8 * (1 - Math.exp(-distZ * 0.22)) + Math.sin(x * 0.22) * 0.65;
+    const h = cliff + n1 * 1.45 + n2 * 0.45 - 0.15;
+    return { h: Math.max(-0.2, h), ridgeMask: Math.max(0, Math.min(1, 0.5 + n2 * 0.6)) };
+  }
+  if (kind === "shipyard") {
+    // Very low distant Yangtze riverbanks far behind the dusk water
+    const farBank = Math.max(0, (-z - 11.0) * 0.22);
+    const h = farBank + n1 * 0.85 * Math.min(1, farBank) - 0.45;
+    return { h: Math.max(-0.8, h), ridgeMask: 0.4 };
+  }
+  // inland_ridge (battlefield): rugged low hills & distant ridge across the horizon
+  const distZ = Math.max(0, -z + 1.0);
+  const ridge = 3.1 * (1 - Math.exp(-distZ * 0.16)) + Math.cos(x * 0.18 + 0.8) * 0.75;
+  const h = ridge + n1 * 1.35 + n2 * 0.5 - 0.35;
+  return { h: Math.max(-0.4, h), ridgeMask: Math.max(0, Math.min(1, 0.5 + n2 * 0.7)) };
+}
+
 /** Procedural smooth radial soft-puff CanvasTexture for volumetric 3D smoke & clouds. */
 function makeSoftPuffTexture(): THREE.CanvasTexture {
   const c = document.createElement("canvas");
@@ -596,11 +632,17 @@ type Engine = {
   rimLight: THREE.DirectionalLight;
   hemiLight: THREE.HemisphereLight;
   craterLight: THREE.PointLight;
+  terrainMesh: THREE.Mesh;
   terrainGeo: THREE.BufferGeometry;
   terrainHeights: Float32Array;
   terrainRidges: Float32Array;
   terrainCraters: Float32Array;
   terrainTheme: TerrainEnv | null;
+  hillsMesh: THREE.Mesh;
+  hillsGeo: THREE.BufferGeometry;
+  hillsTheme: TerrainEnv | null;
+  shipyardGroup: THREE.Group;
+  oceanMesh: THREE.Mesh;
   oceanGeo: THREE.PlaneGeometry;
   oceanBasePos: Float32Array;
   oceanMat: THREE.MeshPhongMaterial;
@@ -727,6 +769,44 @@ function getEngine(): Engine | null {
     });
     const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
     scene.add(terrainMesh);
+
+    // 2b. Scene-adaptive 3D Rolling Hills / Limestone Cliff Mesh (used for temples, battlefields, riverbanks)
+    const hillsGeo = new THREE.PlaneGeometry(54, 38, 96, 64);
+    hillsGeo.rotateX(-Math.PI / 2);
+    hillsGeo.translate(0, 0, -7.0);
+    const hCount = (hillsGeo.attributes.position as THREE.BufferAttribute).count;
+    hillsGeo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(hCount * 3), 3));
+    const hillsMesh = new THREE.Mesh(hillsGeo, terrainMat);
+    hillsMesh.visible = false;
+    scene.add(hillsMesh);
+
+    // 2c. 3D Decaying Ming Treasure Ship Hull Ribs & Pier Pilings (used ONLY in shipyard scenes)
+    const shipyardGroup = new THREE.Group();
+    const woodMat = new THREE.MeshToonMaterial({ color: "#3b2418", gradientMap: toonRamp });
+    const darkWoodMat = new THREE.MeshToonMaterial({ color: "#26160e", gradientMap: toonRamp });
+    // Giant curved hull ribs emerging from twilight river water
+    for (let i = -3; i <= 3; i++) {
+      const ribGeo = new THREE.TorusGeometry(2.6 - Math.abs(i) * 0.25, 0.16, 8, 18, Math.PI * 0.72);
+      const rib = new THREE.Mesh(ribGeo, woodMat);
+      rib.position.set(i * 1.55, 0.45, -3.2 + Math.abs(i) * 0.25);
+      rib.rotation.y = Math.PI * 0.5;
+      rib.rotation.z = -Math.PI * 0.36;
+      shipyardGroup.add(rib);
+    }
+    // Broken tilted colossal mainmast
+    const mastGeo = new THREE.CylinderGeometry(0.14, 0.26, 8.2, 10);
+    const mast = new THREE.Mesh(mastGeo, darkWoodMat);
+    mast.position.set(2.4, 3.1, -3.6);
+    mast.rotation.z = -0.34;
+    shipyardGroup.add(mast);
+    // Weathered pier pilings
+    for (const px of [-8.5, -6.8, 6.8, 8.6]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 2.8, 8), darkWoodMat);
+      post.position.set(px, 0.6, 2.2);
+      shipyardGroup.add(post);
+    }
+    shipyardGroup.visible = false;
+    scene.add(shipyardGroup);
 
     // 3. Real-Time Animated 3D Banda Sea Ocean Mesh
     const oceanGeo = new THREE.PlaneGeometry(110, 80, 76, 54);
@@ -859,11 +939,17 @@ function getEngine(): Engine | null {
       rimLight,
       hemiLight,
       craterLight,
+      terrainMesh,
       terrainGeo,
       terrainHeights,
       terrainRidges,
       terrainCraters,
       terrainTheme: null,
+      hillsMesh,
+      hillsGeo,
+      hillsTheme: null,
+      shipyardGroup,
+      oceanMesh,
       oceanGeo,
       oceanBasePos,
       oceanMat,
@@ -942,9 +1028,54 @@ function applyTerrainColors(eng: Engine, env: TerrainEnv, th: ThemeConfig) {
   eng.terrainTheme = env;
 }
 
+function applyHillsGeometryAndColors(eng: Engine, env: TerrainEnv, th: ThemeConfig) {
+  if (eng.hillsTheme === env) return;
+  const kind = th.landscape === "coastal_hills" || th.landscape === "shipyard" ? th.landscape : "inland_ridge";
+  const pos = eng.hillsGeo.attributes.position as THREE.BufferAttribute;
+  const col = eng.hillsGeo.attributes.color as THREE.BufferAttribute;
+  const [flr, flg, flb] = th.forestLow;
+  const [fhr, fhg, fhb] = th.forestHigh;
+  const [rr, rg, rb] = th.rockCol;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const z = pos.getZ(i);
+    const { h, ridgeMask } = rollingHillsHeight(x, z, kind);
+    pos.setY(i, h);
+    const k = Math.max(0, Math.min(1, h / 3.8));
+    let r = flr * (1 - k) + fhr * k;
+    let g = flg * (1 - k) + fhg * k;
+    let b = flb * (1 - k) + fhb * k;
+    if (h > 2.6) {
+      const rk = Math.min(1, (h - 2.6) / 1.8);
+      r = r * (1 - rk * 0.65) + rr * (rk * 0.65);
+      g = g * (1 - rk * 0.65) + rg * (rk * 0.65);
+      b = b * (1 - rk * 0.65) + rb * (rk * 0.65);
+    }
+    const shade = 0.84 + ridgeMask * 0.24;
+    col.setXYZ(i, r * shade, g * shade, b * shade);
+  }
+  pos.needsUpdate = true;
+  col.needsUpdate = true;
+  eng.hillsGeo.computeVertexNormals();
+  eng.hillsTheme = env;
+}
+
 function renderTerrainFrame(eng: Engine, env: TerrainEnv, t: number) {
   const th = THEMES[env];
-  applyTerrainColors(eng, env, th);
+  const ls = th.landscape;
+
+  // Toggle 3D scene elements strictly based on what this scene actually needs!
+  eng.terrainMesh.visible = ls === "volcano";
+  eng.foamRing.visible = ls === "volcano";
+  eng.hillsMesh.visible = ls === "coastal_hills" || ls === "inland_ridge" || ls === "shipyard";
+  eng.shipyardGroup.visible = ls === "shipyard";
+  eng.oceanMesh.visible = ls === "volcano" || ls === "open_ocean" || ls === "shipyard";
+
+  if (ls === "volcano") {
+    applyTerrainColors(eng, env, th);
+  } else if (eng.hillsMesh.visible) {
+    applyHillsGeometryAndColors(eng, env, th);
+  }
 
   // Subtle atmospheric lightning pulse on stormy Banda nights
   const flash = th.lightning
@@ -1003,16 +1134,20 @@ function renderTerrainFrame(eng: Engine, env: TerrainEnv, t: number) {
   eng.foamRing.scale.set(foamPulse, foamPulse, 1);
   eng.foamMat.opacity = th.foamOpacity * (0.82 + 0.18 * Math.sin(t * 2.1));
 
-  // 4. Rising 3D Volumetric Caldera Steam / Ash Plume
+  // 4. Rising 3D Volumetric Caldera Steam / Battle Smoke Plume (hidden on open_ocean & temples)
+  const showSmoke = ls === "volcano" || ls === "inland_ridge";
   const smokeCol = new THREE.Color(th.smokeColor);
   const nSmoke = eng.smokeSprites.length;
   for (let i = 0; i < nSmoke; i++) {
     const sp = eng.smokeSprites[i];
+    sp.visible = showSmoke;
+    if (!showSmoke) continue;
     const phase = ((i / nSmoke) + t * 0.075) % 1.0;
     const rise = phase * 5.8;
+    const baseY = ls === "inland_ridge" ? 2.4 : 6.7;
     const driftX = Math.pow(phase, 1.35) * 4.4 + Math.sin(phase * 6.0 + i) * 0.42;
     const driftZ = -4.0 - phase * 1.6 + Math.cos(phase * 5.0 + i) * 0.35;
-    sp.position.set(driftX, 6.7 + rise, driftZ);
+    sp.position.set(driftX, baseY + rise, driftZ);
     const sz = 1.65 + phase * 4.9;
     sp.scale.set(sz * 1.25, sz * 0.92, 1);
     const fade = Math.sin(Math.min(1, phase * 3.8) * (Math.PI / 2)) * Math.pow(1 - phase, 1.25);
